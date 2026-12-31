@@ -67,8 +67,7 @@ h1{margin-top:28px}
 h1 span{background:linear-gradient(90deg,#8b8b93,#ff3dcb,#fff,#8b8b93);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding-bottom:.06em}
 @keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
 figure{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#0d0d10,#030304)}
-ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:32px;font-size:13px;color:var(--mut)}
-ol b{display:block;font:600 20px var(--display);color:var(--fg);margin-bottom:2px}
+.official{align-self:center;margin-top:32px;padding:9px 20px;border:1px solid var(--pulse);border-radius:99px;font:600 13px var(--display)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -95,7 +94,7 @@ ol b{display:block;font:600 20px var(--display);color:var(--fg);margin-bottom:2p
     <div class="days" id="days"></div>
   </figure>
 
-  <ol aria-label="How to install"><li><b>1</b>Download</li><li><b>2</b>Open the file</li><li><b>3</b>Install</li></ol>
+  <p class="official">Official Release</p>
 
   <footer>Zyqon Pulse by Vikso</footer>
 </main>
