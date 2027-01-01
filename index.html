@@ -83,7 +83,7 @@ figure{padding:20px;border:1px solid var(--line);border-radius:22px;background:l
   <h1>Show up.<span>Every day.</span></h1>
   <p class="lead">A simple habit and commitment tracker.</p>
 
-  <a class="get" href="https://github.com/dsouvik162-coder/Zyqon-pulse/releases/latest/download/ZyqonPulse.apk" download>
+  <a class="get" data-apk-download href="https://github.com/dsouvik162-coder/Zyqon-pulse/releases/latest/download/ZyqonPulse.apk" download>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4l5 5 5-5M5 20h14"/></svg>
     Download for Android
   </a>
@@ -105,6 +105,50 @@ if(i<45&&miss.indexOf(i)<0)d.className='done';if(i===45)d.className='today';
 if(i!==45)d.style.animationDelay=(.5+i*.018)+'s';g.appendChild(d)}
 var btn=document.querySelector('.get'),t;
 addEventListener('scroll',function(){btn.classList.add('pass');clearTimeout(t);t=setTimeout(function(){btn.classList.remove('pass')},1000)},{passive:true});
+
+(function () {
+  var ENDPOINT = 'https://new-zyqon-pulse-admin.onrender.com/public/landing-event';
+  function getVisitorId() {
+    try {
+      var id = localStorage.getItem('zp_landing_vid');
+      if (!id) {
+        id = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem('zp_landing_vid', id);
+      }
+      return id;
+    } catch (_) {
+      return 'v_anon';
+    }
+  }
+  function sendEvent(type) {
+    var payload = JSON.stringify({
+      type: type,
+      visitorId: getVisitorId(),
+      referrer: document.referrer || '',
+      path: location.pathname || '/',
+      userAgent: navigator.userAgent || ''
+    });
+    if (navigator.sendBeacon) {
+      try {
+        var ok = navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+        if (ok) return;
+      } catch (_) {}
+    }
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: payload,
+      keepalive: true
+    }).catch(function () {});
+  }
+
+  sendEvent('visit');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      sendEvent('apk_click');
+    });
+  }
+})();
 </script>
 </body>
 </html>
